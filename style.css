@@ -1,0 +1,39 @@
+/* Shared styles for all three pages */
+:root { color-scheme: light; --bg:#f4f7fb; --surface:#fff; --text:#243247; --muted:#516177; --primary:#2158a8; --accent:#eaf1fc; --border:#dce4ef; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Arial, Helvetica, sans-serif; line-height:1.65; background:var(--bg); color:var(--text); }
+body.dark { color-scheme:dark; --bg:#111b29; --surface:#1b293b; --text:#edf2fb; --muted:#b4c2d6; --primary:#9bc5ff; --accent:#253b56; --border:#35465e; }
+a { color:var(--primary); } a:hover { text-decoration:underline; }
+.site-header { background:var(--surface); border-bottom:1px solid var(--border); }
+.nav-wrap { max-width:1000px; margin:auto; padding:16px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+.brand { font-size:25px; font-weight:800; color:var(--text); text-decoration:none; }
+.brand span { color:var(--primary); }
+nav { display:flex; gap:18px; margin-left:auto; flex-wrap:wrap; }
+nav a { text-decoration:none; color:var(--muted); padding:5px 0; }
+nav a[aria-current="page"] { color:var(--primary); font-weight:bold; border-bottom:2px solid var(--primary); }
+button { font:inherit; cursor:pointer; }
+.theme { border:1px solid var(--border); color:var(--text); background:var(--surface); border-radius:6px; padding:6px 10px; font-size:14px; }
+.container { width:min(100% - 40px, 960px); margin:36px auto; flex:1; }
+.hero, .page-head, .section { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; margin-bottom:20px; }
+.hero { display:grid; grid-template-columns:2fr 1fr; gap:28px; align-items:center; padding:44px 32px; }
+h1,h2,h3 { line-height:1.25; margin:0 0 12px; } h1 { font-size:clamp(30px,5vw,44px); } h2 { font-size:22px; } h3 { font-size:18px; }
+p { margin:0 0 12px; } p:last-child { margin-bottom:0; }
+.eyebrow { font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:1.4px; color:var(--primary); }
+.intro, .page-head p { color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.button { display:inline-block; text-decoration:none; color:white; background:#2158a8; border:1px solid #2158a8; border-radius:7px; padding:9px 16px; font-weight:bold; font-size:15px; }
+.button:hover { background:#174783; text-decoration:none; } .button.secondary { background:var(--surface); color:var(--primary); border-color:var(--primary); }
+.profile { background:var(--accent); padding:28px 12px; border-radius:10px; text-align:center; }
+.profile span { display:grid; place-items:center; margin:0 auto 12px; width:110px; height:110px; background:#2158a8; border-radius:50%; color:white; font-size:38px; font-weight:bold; }
+.profile p { color:var(--muted); font-weight:bold; }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.cards article { border:1px solid var(--border); padding:20px; border-radius:8px; } .cards p { color:var(--muted); }
+.page-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; } th,td { padding:12px; text-align:left; border-bottom:1px solid var(--border); } thead th, .details th { background:var(--accent); } .details th { width:35%; } tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; } .tags span { background:var(--accent); color:var(--primary); padding:6px 14px; border-radius:6px; font-weight:bold; }
+.project + .project { border-top:1px solid var(--border); margin-top:16px; padding-top:16px; }
+.signature { font-weight:bold; margin-top:18px; }
+footer { padding:20px; text-align:center; color:var(--muted); font-size:14px; border-top:1px solid var(--border); }
+:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+@media(max-width:650px) { .nav-wrap { gap:12px; padding:12px 20px; } nav { order:3; width:100%; margin:0; } .theme { margin-left:auto; } .hero,.cards { grid-template-columns:1fr; } .hero,.section,.page-head { padding:20px; } .container { margin:20px auto; } th,td { padding:9px; } }
+@media print { .site-header,footer,button { display:none!important; } body,body.dark { background:white; color:black; --surface:white; --text:black; --muted:#333; --border:#ccc; --accent:#eee; --primary:#222; } .container { width:100%; margin:0; } .section,.page-head { padding:12px; margin-bottom:10px; border-radius:0; break-inside:avoid; } }
